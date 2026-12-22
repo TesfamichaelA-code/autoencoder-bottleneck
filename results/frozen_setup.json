@@ -1,0 +1,48 @@
+{
+  "setup": {
+    "preprocessing": "integer pixels / 16 -> float32 in [0, 1], one 64-value vector per image",
+    "architecture": "64 -> 32 (ReLU) -> d (linear) -> 32 (ReLU) -> 64 (sigmoid)",
+    "latent_dims": [
+      2,
+      8,
+      16
+    ],
+    "epochs": 30,
+    "batch_size": 64,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "loss": "MSE, mean over images and pixels",
+    "shuffle": "train split only, reshuffled every epoch by a generator seeded with 42 for every model",
+    "checkpoint_rule": "lowest validation MSE over epochs 1-30, earliest epoch on ties",
+    "seed": 42,
+    "versions": {
+      "python": "3.12.13",
+      "torch": "2.16.0+cpu",
+      "numpy": "2.5.5",
+      "matplotlib": "3.11.2"
+    }
+  },
+  "selection": {
+    "2": {
+      "params": 4354,
+      "best_epoch": 30,
+      "best_val_mse": 0.05646011233329773
+    },
+    "8": {
+      "params": 4744,
+      "best_epoch": 30,
+      "best_val_mse": 0.03546307981014252
+    },
+    "16": {
+      "params": 5264,
+      "best_epoch": 30,
+      "best_val_mse": 0.03658431023359299
+    }
+  },
+  "mean_image_val_mse": 0.07410761713981628,
+  "checkpoint_sha256": {
+    "2": "a12728753452c28611f53d9ecf72cacdeb20c1ed2fc342e842831f69176ef922",
+    "8": "a89701de9153242105a23e2cef7dfae93e16ab730111263224815790e7dd830a",
+    "16": "076168ede1fb4d8c6768542447fadbe30fa097af97863c9d6d99dce0ec4f5c95"
+  }
+}

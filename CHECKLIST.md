@@ -8,9 +8,9 @@ Tick an item only when it is done *and* we have checked it.
 - [x] A2. Check the counts in code: 1,797 total; train 1,257 / validation 270 / test 270.
 - [x] A3. Check the pixel range in code: integers 0–16.
 - [x] A4. Convert to float and divide by 16, so every image is a 64-value vector in [0, 1].
-- [ ] A5. Use the same preprocessing for all three runs.
-- [ ] A6. Train updates the weights, validation picks the checkpoint, test measures the final result only. Never mix them.
-- [ ] A7. Treat ID and split as metadata only: they are never fed to the model. No labels are used.
+- [x] A5. Use the same preprocessing for all three runs.
+- [x] A6. Train updates the weights, validation picks the checkpoint, test measures the final result only. Never mix them.
+- [x] A7. Treat ID and split as metadata only: they are never fed to the model. No labels are used.
 
 ## B. Model — [PDF §1, Slides 3–5]
 - [x] B1. A fully connected autoencoder in PyTorch: encoder, then latent vector z (size d), then decoder, then reconstruction x̂.
@@ -19,14 +19,14 @@ Tick an item only when it is done *and* we have checked it.
 - [x] B4. Check the shapes for a batch: [64, 64] → [64, d] → [64, 64].
 
 ## C. Experiment: d = 2, 8, 16 — [PDF §2, Slide 19]
-- [ ] C1. One final model per d ∈ {2, 8, 16}.
-- [ ] C2. 30 epochs each, batch size 64, seed 42.
-- [ ] C3. Identical for all three: hidden-layer design, optimizer, learning rate, objective, training procedure, shuffle policy. Only d changes.
-- [ ] C4. Train each model from scratch (fresh initialization, reseeded).
-- [ ] C5. Record train loss and validation loss every epoch (saved to a file).
-- [ ] C6. Select each model's checkpoint with the lowest validation loss; on a tie, take the earliest epoch.
+- [x] C1. One final model per d ∈ {2, 8, 16}.
+- [x] C2. 30 epochs each, batch size 64, seed 42.
+- [x] C3. Identical for all three: hidden-layer design, optimizer, learning rate, objective, training procedure, shuffle policy. Only d changes.
+- [x] C4. Train each model from scratch (fresh initialization, reseeded).
+- [x] C5. Record train loss and validation loss every epoch (saved to a file).
+- [x] C6. Select each model's checkpoint with the lowest validation loss; on a tie, take the earliest epoch.
 - [ ] C7. Report the trainable parameter count of each model and use it when interpreting the results.
-- [ ] C8. Freeze the setup (config plus selected checkpoints, saved) **before** evaluating the test set.
+- [x] C8. Freeze the setup (config plus selected checkpoints, saved) **before** evaluating the test set.
 
 ## D. Test evaluation — [PDF §3]
 - [ ] D1. Test MSE for each selected checkpoint, averaged over all test images × all 64 pixels.
@@ -52,9 +52,9 @@ Tick an item only when it is done *and* we have checked it.
 - [ ] E9. Every number in the report and slides comes from a results file the script wrote. Nothing is retyped by hand. [Me]
 
 ## F. Reproducibility — [PDF criterion + Me]
-- [ ] F1. Seed torch, numpy, random and the DataLoader generator with 42.
+- [x] F1. Seed torch, numpy, random and the DataLoader generator with 42.
 - [x] F2. Use a local `.venv` (uv) with pinned versions of torch (CPU), numpy and matplotlib. → Python 3.12.13, torch 2.16.0+cpu, numpy 2.5.5, matplotlib 3.11.2; `pyproject.toml` + `uv.lock`, clean rebuild tested.
-- [ ] F3. Prove it: run the full script twice and get identical numbers (diff the result files).
+- [ ] F3. Prove it: run the full script twice and get identical numbers (diff the result files). → training stage: two runs byte-identical (histories, checkpoints, freeze file). Full pipeline check after test.
 
 ## G. Presentation — Thu 24 Dec 2026 — [PDF]
 - [ ] G1. 0–8 min explain, 8–12 min demo/walkthrough, 12–18 min Q&A, 18–20 min feedback.
