@@ -29,12 +29,12 @@ Tick an item only when it is done *and* we have checked it.
 - [x] C8. Freeze the setup (config plus selected checkpoints, saved) **before** evaluating the test set.
 
 ## D. Test evaluation — [PDF §3]
-- [ ] D1. Test MSE for each selected checkpoint, averaged over all test images × all 64 pixels.
-- [ ] D2. Evaluate the test set once, after the freeze, and save the numbers to a results file.
-- [ ] D3. Reconstruction figure: the **same test IDs for every model**, all on the **same grayscale range**.
-- [ ] D4. Include the two smallest test IDs as a fixed reference.
-- [ ] D5. Include the two test images with the highest per-image MSE under the d = 2 model, shown for all three models.
-- [ ] D6. Never tune anything on the test set. If the setup changes after we see test results, say so in the report. [Me]
+- [x] D1. Test MSE for each selected checkpoint, averaged over all test images × all 64 pixels.
+- [x] D2. Evaluate the test set once, after the freeze, and save the numbers to a results file.
+- [x] D3. Reconstruction figure: the **same test IDs for every model**, all on the **same grayscale range**.
+- [x] D4. Include the two smallest test IDs as a fixed reference.
+- [x] D5. Include the two test images with the highest per-image MSE under the d = 2 model, shown for all three models.
+- [x] D6. Never tune anything on the test set. If the setup changes after we see test results, say so in the report. [Me]
 
 ## E. Deliverables — [PDF "Submit one package"]
 - [ ] E1. A runnable script covering data loading, training, validation, test evaluation and figure generation, run with **one command**. [PDF + Me]
@@ -47,7 +47,7 @@ Tick an item only when it is done *and* we have checked it.
   - [ ] E5c. Did a larger latent dimension improve held-out reconstruction in our runs?
   - [ ] E5d. What separate evaluation would be needed to claim the latents help classification, retrieval or another downstream task?
 - [ ] E6. The report carries the same AI-assistance disclosure and cites its sources (scikit-learn Digits, PyTorch optimization tutorial). [PDF]
-- [ ] E7. Saved results: training/validation curves, test MSE by dimension, paired original/reconstruction images (embedded in the report or as separate files).
+- [x] E7. Saved results: training/validation curves, test MSE by dimension, paired original/reconstruction images (embedded in the report or as separate files).
 - [ ] E8. About 5 slides: problem & data, model, comparison protocol, results, limitations.
 - [ ] E9. Every number in the report and slides comes from a results file the script wrote. Nothing is retyped by hand. [Me]
 
