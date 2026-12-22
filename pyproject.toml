@@ -1,0 +1,14 @@
+[project]
+name = "autoencoder-bottleneck"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = ["torch==2.16.0", "numpy==2.5.5", "matplotlib==3.11.2"]
+
+# Take torch (CPU-only build) from PyTorch's index; everything else from PyPI.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
