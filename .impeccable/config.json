@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "open sans",
+        "createdAt": "2026-12-22T21:10:49.883Z",
+        "reason": "Matches the trainer's deck (Birhane's slides use Open Sans) so report and slides stay consistent with the course materials"
+      }
+    ]
+  }
+}

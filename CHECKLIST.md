@@ -62,7 +62,7 @@ Tick an item only when it is done *and* we have checked it.
 - [ ] G3. Be able to explain every line and every design choice (6 criteria × 0–4: conceptual, implementation, experimental design, interpretation, reproducibility, presentation).
 
 ## H. Going beyond — only after A–F are done and frozen [Me]
-- [ ] H1. Choose the extension(s).
-- [ ] H2. Write down predictions **before** running.
+- [x] H1. Choose the extension(s). → PCA baseline at k = 2, 8, 16 (pre-registered), then an interactive web page.
+- [x] H2. Write down predictions **before** running.
 - [ ] H3. Keep the extension separate from the graded results (own folder and own results files).
 - [ ] H4. Report honestly whether each prediction held.
