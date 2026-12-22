@@ -149,6 +149,7 @@ matters most for rebuilding the image. We compared d = 2, 8 and 16 under identic
 
 ## 8. The web page (`web/index.html`): what to say in the demo
 
+- **Link:** https://tesfamichaela-code.github.io/autoencoder-bottleneck/ (also works offline: open `web/index.html` directly, which is your fallback if the exam room has no internet).
 - **What it is:** the frozen d = 2 decoder re-written in about 10 lines of JavaScript (`web/decoder.js`): Linear(2→32), ReLU, Linear(32→64), sigmoid. `export_web_data.py` loads `ae_d2.pt` through the same fingerprint check as the test stage and exports its weights plus the 270 encoded test digits.
 - **Proof it's the same model:** on load, the page decodes three points that PyTorch also decoded, and the footer shows the gap ("matches PyTorch to within 2.0e-6"). The gap comes only from rounding the weights to 6 decimals.
 - **Demo path (about 90 s):** drag the point, and the digit morphs. Click ID 1572 (the d = 2 worst), and it glides there, showing original vs output and the per-image MSE for all three models. Scroll to the grid ("the whole plane"), then to the results table (PCA wins at 8 and 16).

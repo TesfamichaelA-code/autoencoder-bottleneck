@@ -48,6 +48,8 @@ uv run python build_docs.py                   # rebuild docs/report.pdf and docs
 
 ## Interactive page (`web/`)
 
+**Live:** https://tesfamichaela-code.github.io/autoencoder-bottleneck/
+
 `web/index.html` runs the frozen d = 2 decoder live in the browser. Drag a point in the 2-D latent plane and the
 decoder draws the 8×8 digit. The page also shows the 270 encoded test digits, a grid of decodes across the plane,
 and the results table (autoencoder vs the PCA baseline). It needs no server: open the file directly, or use GitHub Pages.

@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T23:00:30+00:00",
+  "title": "Design System: Latent explorer",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fafaf8",
+        "tonalRamp": [
+          "#2a2a22",
+          "#4a4a35",
+          "#68684a",
+          "#8f8f66",
+          "#aaaa88",
+          "#c3c3ac",
+          "#ddddcf",
+          "#f4f4f1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0d0d0d",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "#5e5e5a",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5b5b57",
+          "#7d7d78",
+          "#9b9b97",
+          "#b9b9b6",
+          "#d7d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d8d8d6",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5b5b57",
+          "#7d7d77",
+          "#9c9c96",
+          "#b9b9b6",
+          "#d7d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Pale Surface",
+        "canonical": "#f0f0ee",
+        "tonalRamp": [
+          "#282825",
+          "#44443c",
+          "#5f5f54",
+          "#828273",
+          "#9f9f93",
+          "#bcbcb3",
+          "#d9d9d4",
+          "#f3f3f2"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Course Teal",
+        "canonical": "#086c65",
+        "tonalRamp": [
+          "#123a37",
+          "#09776f",
+          "#0ca69b",
+          "#11e4d5",
+          "#41f1e5",
+          "#7af5ed",
+          "#b3f9f4",
+          "#ecf9f8"
+        ]
+      },
+      "teal-soft": {
+        "role": "primary",
+        "displayName": "Teal Wash",
+        "canonical": "#e3efed",
+        "tonalRamp": [
+          "#202d2a",
+          "#2e514b",
+          "#417269",
+          "#599c91",
+          "#7db5ac",
+          "#a4cbc5",
+          "#cbe1de",
+          "#f0f4f4"
+        ]
+      },
+      "pad-white": {
+        "role": "neutral",
+        "displayName": "Pad White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "pad-grid": {
+        "role": "neutral",
+        "displayName": "Pad Grid",
+        "canonical": "#ececea",
+        "tonalRamp": [
+          "#272725",
+          "#43433d",
+          "#5e5e55",
+          "#818174",
+          "#9e9e94",
+          "#bbbbb4",
+          "#d8d8d4",
+          "#f3f3f2"
+        ]
+      },
+      "pad-axis": {
+        "role": "neutral",
+        "displayName": "Pad Axis",
+        "canonical": "#9a9a96",
+        "tonalRamp": [
+          "#272726",
+          "#41413f",
+          "#5b5b58",
+          "#7d7d78",
+          "#9b9b97",
+          "#b9b9b6",
+          "#d7d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "lattice-gap": {
+        "role": "neutral",
+        "displayName": "Lattice Gap",
+        "canonical": "#3a3a38",
+        "tonalRamp": [
+          "#272726",
+          "#41413f",
+          "#5b5b58",
+          "#7d7d78",
+          "#9b9b97",
+          "#b9b9b6",
+          "#d7d7d5",
+          "#f2f2f2"
+        ]
+      },
+      "digit-black": {
+        "role": "neutral",
+        "displayName": "Digit Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Fault Red",
+        "canonical": "#9b1c1c",
+        "tonalRamp": [
+          "#361616",
+          "#6c1414",
+          "#971b1b",
+          "#cf2525",
+          "#e05252",
+          "#e98686",
+          "#f3baba",
+          "#f8eded"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The single h1 headline."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Band section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Finding headings; brand mark at 20px."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The one sentence under the h1."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, intros, list items; 16px under 640px."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "z1, z2 (teal) and brightest-pixel readouts."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Results table cells, slider outputs, compare stats."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase measurement labels, panel heading, table headers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "thumb-ring",
+        "value": "0 0 0 1px #086c65",
+        "purpose": "Outline ring around the slider thumb; not elevation."
+      },
+      {
+        "name": "pressed-inset",
+        "value": "inset 0 0 0 1px #086c65",
+        "purpose": "Doubles the pressed preset border to 2px without layout shift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "latent-glide",
+        "value": "650ms, ease-out exponential 1 - 2^(-10t), requestAnimationFrame",
+        "purpose": "The one authored motion: the code glides to a clicked cross, preset or lattice cell so the digit morphs on the way. Instant under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "direct-manipulation",
+        "value": "0ms",
+        "purpose": "Drag, slider and arrow-key input update the code instantly."
+      },
+      {
+        "name": "scroll",
+        "value": "scroll-behavior: smooth (no-preference only)",
+        "purpose": "Anchor navigation and lattice-to-specimen scroll; auto under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-stack",
+        "value": "1060px"
+      },
+      {
+        "name": "specimen-stack",
+        "value": "860px"
+      },
+      {
+        "name": "sticky-glyph",
+        "value": "720px"
+      },
+      {
+        "name": "phone",
+        "value": "640px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Glyph Specimen",
+      "kind": "custom",
+      "refersTo": "glyph-specimen",
+      "description": "The hero: one decoded 8x8 digit on the fixed grayscale, with its 0-1 scale bar and readouts.",
+      "html": "<div class=\"ds-specimen\"><svg class=\"ds-glyph\" viewBox=\"0 0 8 8\" shape-rendering=\"crispEdges\" role=\"img\" aria-label=\"Decoded digit\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"5\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"7\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"5\" y=\"2\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"3\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"3\" y=\"5\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"3\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"4\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/></svg><div class=\"ds-meta\"><div class=\"ds-readout\"><span class=\"ds-label\">z1</span><b>5.95</b></div><div class=\"ds-readout\"><span class=\"ds-label\">z2</span><b>&#8722;0.47</b></div><div class=\"ds-readout\"><span class=\"ds-label\">brightest pixel</span><b class=\"ds-ink\">0.92</b></div></div><div class=\"ds-scale\">0 <span class=\"ds-bar\"></span> 1</div></div>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-specimen{display:grid;grid-template-columns:auto 1fr;gap:12px 32px;background:var(--paper);padding:24px;align-items:end}.ds-glyph{width:200px;height:200px;display:block;background:#000}.ds-meta{display:flex;flex-direction:column;gap:22px}.ds-readout{display:flex;flex-direction:column;gap:2px}.ds-label{font:13px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.ds-readout b{font:400 36px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--teal)}.ds-readout b.ds-ink{color:var(--ink)}.ds-scale{display:flex;align-items:center;gap:10px;font:12px var(--mono);color:var(--muted)}.ds-bar{height:10px;width:140px;background:linear-gradient(90deg,#000,#fff);border:1px solid var(--rule)}"
+    },
+    {
+      "name": "Latent Pad",
+      "kind": "custom",
+      "refersTo": "latent-pad",
+      "description": "Square SVG plane of test-digit crosses with the teal handle and selection ring; drag, click or arrow keys.",
+      "html": "<svg class=\"ds-pad\" viewBox=\"0 0 1000 1000\" tabindex=\"0\" role=\"application\" aria-label=\"Latent plane\"><line x1=\"250\" y1=\"0\" x2=\"250\" y2=\"1000\" stroke=\"#ececea\" stroke-width=\"1.5\"/><line x1=\"500\" y1=\"0\" x2=\"500\" y2=\"1000\" stroke=\"#9a9a96\" stroke-width=\"2\"/><line x1=\"750\" y1=\"0\" x2=\"750\" y2=\"1000\" stroke=\"#ececea\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"250\" x2=\"1000\" y2=\"250\" stroke=\"#ececea\" stroke-width=\"1.5\"/><line x1=\"0\" y1=\"500\" x2=\"1000\" y2=\"500\" stroke=\"#9a9a96\" stroke-width=\"2\"/><line x1=\"0\" y1=\"750\" x2=\"1000\" y2=\"750\" stroke=\"#ececea\" stroke-width=\"1.5\"/><text x=\"506\" y=\"988\" font-family=\"Fragment Mono, monospace\" font-size=\"34\" fill=\"#5e5e5a\">0</text><g stroke=\"#0d0d0d\" stroke-opacity=\"0.55\" stroke-width=\"3\"><path d=\"M313 293L327 307M327 293L313 307\"/><path d=\"M613 393L627 407M627 393L613 407\"/><path d=\"M413 643L427 657M427 643L413 657\"/><path d=\"M693 583L707 597M707 583L693 597\"/><path d=\"M213 453L227 467M227 453L213 467\"/></g><circle cx=\"620\" cy=\"400\" r=\"20\" fill=\"none\" stroke=\"#086c65\" stroke-width=\"4\"/><line x1=\"620\" y1=\"400\" x2=\"560\" y2=\"520\" stroke=\"#086c65\" stroke-width=\"2\" stroke-dasharray=\"6 6\"/><circle cx=\"560\" cy=\"520\" r=\"15\" fill=\"#086c65\" stroke=\"#fafaf8\" stroke-width=\"5\"/></svg>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-pad{width:320px;aspect-ratio:1;display:block;background:#fff;border:1px solid var(--ink);cursor:crosshair;touch-action:none}.ds-pad:focus-visible{outline:2px solid var(--teal);outline-offset:4px}"
+    },
+    {
+      "name": "Axis Slider",
+      "kind": "input",
+      "refersTo": "slider-thumb",
+      "description": "z1/z2 range input: mono label, teal-filled 2px track, round teal thumb, right-aligned mono output.",
+      "html": "<div class=\"ds-axis\"><label for=\"ds-z1\">z1</label><input id=\"ds-z1\" class=\"ds-range\" type=\"range\" min=\"0\" max=\"100\" value=\"62\" style=\"--fill:62%\"><output for=\"ds-z1\">5.95</output></div>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-axis{display:grid;grid-template-columns:2.2em 1fr 5.5em;align-items:center;gap:14px;max-width:520px;font:14px var(--mono);background:var(--paper);padding:8px}.ds-axis output{text-align:right;font-size:18px;font-variant-numeric:tabular-nums}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;margin:0}.ds-range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--teal) var(--fill,50%),var(--rule) var(--fill,50%))}.ds-range::-moz-range-track{height:2px;background:var(--rule)}.ds-range::-moz-range-progress{height:2px;background:var(--teal)}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--teal);margin-top:-8px;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--teal)}.ds-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--teal);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--teal)}.ds-range:focus-visible{outline:2px solid var(--teal);outline-offset:3px}"
+    },
+    {
+      "name": "Preset Button",
+      "kind": "button",
+      "refersTo": "preset-button",
+      "description": "Square mono toggle for a report test ID; teal border and wash when pressed.",
+      "html": "<div class=\"ds-presets\"><button class=\"ds-preset\" type=\"button\" aria-pressed=\"true\">ID 5<small>smallest ID</small></button><button class=\"ds-preset\" type=\"button\" aria-pressed=\"false\">ID 13<small>smallest ID</small></button><button class=\"ds-preset\" type=\"button\" aria-pressed=\"false\">ID 1572<small>d=2 worst 1</small></button><button class=\"ds-preset\" type=\"button\" aria-pressed=\"false\">ID 732<small>d=2 worst 2</small></button></div>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:260px;background:var(--paper);padding:8px}.ds-preset{font:14px/1.3 var(--mono);background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:8px;cursor:pointer;text-align:left}.ds-preset small{display:block;color:var(--muted);font-size:11.5px;margin-top:3px}.ds-preset:hover{background:var(--surface)}.ds-preset:active{background:var(--surface)}.ds-preset:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.ds-preset[aria-pressed=true]{border-color:var(--teal);background:var(--teal-soft);box-shadow:inset 0 0 0 1px var(--teal)}"
+    },
+    {
+      "name": "Compare Strip",
+      "kind": "custom",
+      "refersTo": "compare-thumb",
+      "description": "Original and d = 2 reconstruction side by side at 60px, with per-image MSE in mono.",
+      "html": "<div class=\"ds-compare\"><figure><svg viewBox=\"0 0 8 8\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"5\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"7\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"5\" y=\"2\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"3\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"3\" y=\"5\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"3\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"4\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/></svg><figcaption>original</figcaption></figure><figure><svg viewBox=\"0 0 8 8\" shape-rendering=\"crispEdges\" style=\"opacity:.85\"><rect x=\"0\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"0\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"5\" y=\"0\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"7\" y=\"0\" width=\"1\" height=\"1\" fill=\"#222222\"/><rect x=\"0\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"1\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"4\" y=\"1\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"1\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"1\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"0\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"2\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"5\" y=\"2\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"6\" y=\"2\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"2\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"3\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"3\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"4\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"6\" y=\"4\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\" fill=\"#333333\"/><rect x=\"3\" y=\"5\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\" fill=\"#aaaaaa\"/><rect x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"7\" y=\"5\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"0\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"6\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"3\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"4\" y=\"6\" width=\"1\" height=\"1\" fill=\"#ffffff\"/><rect x=\"5\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"6\" y=\"6\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"6\" width=\"1\" height=\"1\" fill=\"#444444\"/><rect x=\"0\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"1\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/><rect x=\"2\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"3\" y=\"7\" width=\"1\" height=\"1\" fill=\"#888888\"/><rect x=\"4\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"6\" y=\"7\" width=\"1\" height=\"1\" fill=\"#cccccc\"/><rect x=\"7\" y=\"7\" width=\"1\" height=\"1\" fill=\"#000000\"/></svg><figcaption>d = 2</figcaption></figure><div class=\"ds-stats\"><b>Test ID 5</b><br>per-image MSE<br>d = 2 &#160;0.079<br>d = 8 &#160;0.041<br>d = 16 0.046</div></div>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-compare{display:grid;grid-template-columns:60px 60px 1fr;gap:10px;align-items:start;background:var(--paper);padding:12px}.ds-compare figure{margin:0}.ds-compare svg{width:60px;height:60px;display:block;background:#000}.ds-compare figcaption{font:11.5px var(--mono);color:var(--muted);margin-top:6px}.ds-stats{font:12.5px/1.55 var(--mono)}"
+    },
+    {
+      "name": "Results Table",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Right-aligned mono figures under an ink header rule; the lower of each AE/PCA pair is set heavier.",
+      "html": "<table class=\"ds-results\"><thead><tr><th>Code size</th><th>Autoencoder</th><th>PCA</th></tr></thead><tbody><tr><td>2 numbers</td><td>0.0531</td><td class=\"ds-best\">0.0525</td></tr><tr><td>8 numbers</td><td>0.0325</td><td class=\"ds-best\">0.0238</td></tr><tr class=\"ds-ref\"><td>Reference: average training digit</td><td>0.0729</td><td></td></tr></tbody></table>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-results{border-collapse:collapse;width:100%;max-width:560px;font-size:16px;background:var(--paper)}.ds-results th,.ds-results td{text-align:right;padding:12px 16px;border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}.ds-results th:first-child,.ds-results td:first-child{text-align:left;padding-left:0;font-family:var(--sans)}.ds-results thead th{font:12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);font-weight:400}.ds-results td{font-family:var(--mono);font-size:18px}.ds-results td.ds-best{font-weight:600}.ds-results tr.ds-ref td{color:var(--muted);font-size:15px}"
+    },
+    {
+      "name": "Finding",
+      "kind": "card",
+      "refersTo": "",
+      "description": "A paragraph under a 1px ink top rule with a bold sans heading; no card fill or shadow.",
+      "html": "<div class=\"ds-findings\"><p><b>2 &#8594; 8 numbers helps a lot</b>Four times the code keeps strokes, contrast and overall shape that 2 numbers blur away.</p><p><b>8 &#8594; 16 does not help here</b>With one seed and unconverged training, that is a finding about this run, not a law.</p></div>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;background:var(--paper);padding:16px;font:17px/1.55 var(--sans)}.ds-findings p{margin:0;border-top:1px solid var(--ink);padding-top:14px}.ds-findings b{display:block;font-size:19px;margin-bottom:6px;letter-spacing:-.01em}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Ink link with a 1px underline; teal on hover, teal focus ring. Nav links are mono and un-underlined.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">The plane</a><a href=\"#\">Results</a><a href=\"#\">Report</a></nav><p class=\"ds-p\">See the <a class=\"ds-a\" href=\"#\">report</a> for the saved figures.</p>",
+      "css": ":host{--paper:#fafaf8;--ink:#0d0d0d;--muted:#5e5e5a;--rule:#d8d8d6;--surface:#f0f0ee;--teal:#086c65;--teal-soft:#e3efed;--sans:'Open Sans',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;font-family:var(--sans);color:var(--ink);} .ds-nav{display:flex;gap:28px;font:14px var(--mono);background:var(--paper);padding:12px}.ds-nav a,.ds-a{color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}.ds-nav a{text-decoration:none}.ds-nav a:hover,.ds-a:hover{color:var(--teal)}.ds-nav a:focus-visible,.ds-a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}.ds-nav a:active,.ds-a:active{color:var(--teal)}.ds-p{font:17px/1.55 var(--sans);background:var(--paper);padding:0 12px 12px;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Type Specimen",
+    "overview": "**Creative North Star: \"The Type Specimen\"**\n\nThe latent space is shown the way a foundry shows a variable font: one huge glyph on paper, an axis control beside it, and the glyph changing under your hand. Here the glyph is an 8×8 digit drawn live by the trained d = 2 decoder, and the axes are the two numbers of the code z. Everything else on the page serves that one specimen.\n\nThe material is printed matter: paper ground, ink type, hairline rules dividing the page into square-cornered regions, no cards, no shadows, no rounded panels. Colour is almost absent. One teal, the course colour, marks the live code and nothing static. Numbers are set in a monospace face because they are measurements; prose is set in Open Sans because it is the trainer's deck typeface and the page sits next to those slides.\n\nIt rejects the category default for ML demos: a dark dashboard, neon scatter plots, metric cards and gradient accents.",
+    "keyCharacteristics": [
+      "One giant pixelated digit as the hero, rendered on a fixed 0-black/1-white grayscale.",
+      "Paper, ink and hairlines; square corners everywhere except circular slider thumbs and the pad handle.",
+      "Teal appears only where the live code is, or where the user is interacting.",
+      "Monospace for every number, axis label and readout; sans for every sentence.",
+      "One authored motion: a 650ms glide through latent space."
+    ],
+    "rules": [
+      {
+        "name": "The Live Code Rule",
+        "body": "Teal means \"this is z right now, or this is what you are touching.\" It never colours static content, headings, decorations or data that does not move with the code.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Grayscale Rule",
+        "body": "Every digit canvas (glyph, compare pair, lattice) maps pixel value 0 to #000000 and 1 to #ffffff, unscaled per image, with `image-rendering: pixelated`. No colormap, no tint, no auto-contrast. Original test digits are divided by their 0 to 16 range first, then follow the same map.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "If it is a number, an axis name or a readout, it is Fragment Mono with tabular figures. If it is a sentence, it is Open Sans. Minus signs are the true U+2212 \"−\".",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Regions are separated by 1px #d8d8d6 rules, never by fills, cards or shadows. A 1px ink rule marks a stronger break: under table headers and above each finding.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** render every digit on the fixed grayscale (0 = #000000, 1 = #ffffff) with pixelated scaling.",
+      "**Do** keep teal (#086c65) for the live code and interaction states only.",
+      "**Do** set every number in Fragment Mono with tabular figures and a true minus sign.",
+      "**Do** divide regions with 1px #d8d8d6 hairlines and keep corners square.",
+      "**Do** use the single 650ms ease-out glide (1 − 2^(−10t)) when the code jumps to a preset, cross or lattice cell, and jump instantly under `prefers-reduced-motion: reduce`.",
+      "**Do** keep the glyph in view on phones with the sticky glyph bar under 720px.",
+      "**Do** read every displayed number from data.js, never retype it."
+    ],
+    "donts": [
+      "**Don't** add drop shadows, cards, rounded panels or gradient fills.",
+      "**Don't** use a colormap, per-image auto-contrast or tint on any digit canvas.",
+      "**Don't** use teal for headings, decoration or static data.",
+      "**Don't** label regions of the plane or lattice as digit classes; the model never saw labels.",
+      "**Don't** add a second authored animation; dragging and slider input update instantly."
+    ]
+  }
+}
