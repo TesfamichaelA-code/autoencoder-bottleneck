@@ -46,6 +46,19 @@ uv run python autoencoder.py --stage test     # evaluate the frozen checkpoints 
 uv run python build_docs.py                   # rebuild docs/report.pdf and docs/slides.pdf from results/ (needs Google Chrome)
 ```
 
+## Interactive page (`web/`)
+
+`web/index.html` runs the frozen d = 2 decoder live in the browser. Drag a point in the 2-D latent plane and the
+decoder draws the 8×8 digit. The page also shows the 270 encoded test digits, a grid of decodes across the plane,
+and the results table (autoencoder vs the PCA baseline). It needs no server: open the file directly, or use GitHub Pages.
+`uv run python web/export_web_data.py` regenerates `web/data.js` from `results/` and `extension/`. On load, the page
+checks its JavaScript decoder against outputs saved from PyTorch.
+
+## Extension: PCA baseline (`extension/`)
+
+The predictions were pre-registered in `extension/PREDICTIONS.md` before any PCA code existed. Run with
+`uv run python extension/pca_baseline.py`; results are in `extension/RESULTS.md`. It writes nothing to `results/`.
+
 ## Outputs (`results/`)
 
 | File | Contents |
