@@ -1,5 +1,7 @@
 """Fully connected autoencoder on 8x8 digits: compare bottleneck sizes 2, 8 and 16."""
+import copy
 import csv
+import random
 from pathlib import Path
 
 import matplotlib
@@ -8,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 from torch import nn
+from torch.utils.data import DataLoader, TensorDataset
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "digits_autoencoder.csv"
@@ -16,6 +19,9 @@ EXPECTED_COUNTS = {"train": 1257, "validation": 270, "test": 270}
 LATENT_DIMS = (2, 8, 16)
 HIDDEN = 32  # same hidden width for every model; only the latent size d changes
 SEED = 42
+EPOCHS = 30
+BATCH_SIZE = 64
+LR = 1e-3  # Adam's standard default; fixed in advance, never tuned on test data
 
 
 def load_splits(path=DATA):
@@ -62,6 +68,41 @@ def count_params(model):
     return sum(p.numel() for p in model.parameters() if p.requires_grad)
 
 
+def set_seed(seed=SEED):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
+@torch.no_grad()
+def mse(model, x):
+    """Mean squared error averaged over every image and every pixel of x."""
+    model.eval()
+    return nn.functional.mse_loss(model(x), x).item()
+
+
+def train_model(d, x_train, x_val):
+    """Train one model from scratch. Return its lowest-validation-loss checkpoint and the per-epoch history."""
+    set_seed()  # reseed for every model: fresh, repeatable initial weights
+    model = Autoencoder(d)
+    loader = DataLoader(TensorDataset(x_train), batch_size=BATCH_SIZE, shuffle=True,
+                        generator=torch.Generator().manual_seed(SEED))  # own generator: same batch order for every d
+    optimizer = torch.optim.Adam(model.parameters(), lr=LR)
+    history, best = [], {"val": float("inf")}
+    for epoch in range(1, EPOCHS + 1):
+        model.train()
+        for (xb,) in loader:
+            optimizer.zero_grad()
+            loss = nn.functional.mse_loss(model(xb), xb)  # the target is the input itself: no labels
+            loss.backward()
+            optimizer.step()
+        train_loss, val_loss = mse(model, x_train), mse(model, x_val)  # full-split MSE after the epoch
+        history.append({"epoch": epoch, "train": train_loss, "val": val_loss})
+        if val_loss < best["val"]:  # strictly lower: on a tie the earlier epoch is kept
+            best = {"epoch": epoch, "val": val_loss, "state": copy.deepcopy(model.state_dict())}
+    return best, history
+
+
 def plot_examples(ids, x, path, n=8):
     """Show the first n images of a split as 8x8 grayscale pictures."""
     fig, axes = plt.subplots(1, n, figsize=(1.4 * n, 1.8))
@@ -81,17 +122,11 @@ def main():
         print(f"  {name:<10} x shape {tuple(x.shape)}, values {x.min():.3f}..{x.max():.3f}")
     plot_examples(*data["train"], OUT / "train_examples.png")  # train only: test stays untouched
 
-    batch = data["train"][1][:64]  # one batch of 64 training images, just to check shapes
-    for d in LATENT_DIMS:
-        torch.manual_seed(SEED)
-        model = Autoencoder(d)
-        z = model.encoder(batch)
-        x_hat = model.decoder(z)
-        print(f"d={d:<2}  x {tuple(batch.shape)} -> z {tuple(z.shape)} -> x_hat {tuple(x_hat.shape)}  "
-              f"x_hat range {x_hat.min():.3f}..{x_hat.max():.3f}  params {count_params(model):,}")
-    print("Parameters per layer (d=2):")
-    for name, p in Autoencoder(2).named_parameters():
-        print(f"  {name:<18} {str(tuple(p.shape)):<9} {p.numel():>5,}")
+    best, history = train_model(2, data["train"][1], data["validation"][1])
+    print("epoch  train_mse  val_mse")
+    for h in history:
+        print(f"{h['epoch']:>5}  {h['train']:.5f}    {h['val']:.5f}{'  <- best' if h['epoch'] == best['epoch'] else ''}")
+    print(f"d=2: selected epoch {best['epoch']}, validation MSE {best['val']:.5f}")
 
 
 if __name__ == "__main__":

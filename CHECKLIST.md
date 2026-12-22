@@ -14,7 +14,7 @@ Tick an item only when it is done *and* we have checked it.
 
 ## B. Model — [PDF §1, Slides 3–5]
 - [x] B1. A fully connected autoencoder in PyTorch: encoder, then latent vector z (size d), then decoder, then reconstruction x̂.
-- [ ] B2. Train the encoder and decoder together to reconstruct the normalized input (the target is x itself).
+- [x] B2. Train the encoder and decoder together to reconstruct the normalized input (the target is x itself).
 - [ ] B3. Explain and justify (with the alternative for each): layer sizes, activations, optimizer, learning rate, reconstruction objective.
 - [x] B4. Check the shapes for a batch: [64, 64] → [64, d] → [64, 64].
 
