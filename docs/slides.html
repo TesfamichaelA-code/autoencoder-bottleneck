@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How small can the representation be? Slides</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Open Sans", "DejaVu Sans", Arial, sans-serif; color: #191919; }
+  section { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in 0.45in; background: #f7fafa;
+            page-break-after: always; display: flex; flex-direction: column; position: relative; }
+  .kicker { font-size: 13pt; font-weight: 700; color: #086c65; letter-spacing: 0.06em; text-transform: uppercase; }
+  h1 { font-size: 30pt; margin: 0.06in 0 0.28in; line-height: 1.15; }
+  .body { display: flex; gap: 0.45in; flex: 1; min-height: 0; }
+  .col { flex: 1; min-width: 0; }
+  ul { margin: 0; padding-left: 0.28in; font-size: 17pt; line-height: 1.45; }
+  li { margin-bottom: 0.1in; }
+  img { max-width: 100%; max-height: 100%; display: block; }
+  .flow { display: flex; align-items: center; gap: 0.14in; font-size: 16pt; margin: 0.1in 0 0.35in; }
+  .box { background: white; border: 2px solid #086c65; border-radius: 8px; padding: 0.12in 0.2in; text-align: center; }
+  .box small { display: block; color: #555; font-size: 12pt; }
+  table { border-collapse: collapse; font-size: 17pt; }
+  th, td { padding: 0.07in 0.22in; text-align: right; border-bottom: 1px solid #cfd8d8; }
+  th:first-child, td:first-child { text-align: left; }
+  th { border-bottom: 2px solid #191919; font-weight: 600; }
+  .big { font-size: 19pt; line-height: 1.4; }
+  .muted { color: #555; }
+  ul.two { columns: 2; column-gap: 0.5in; font-size: 16pt; }
+  ul.two li { break-inside: avoid; }
+  .wide { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; margin-top: 0.15in; }
+  .wide img { max-height: 100%; }
+  .foot { position: absolute; bottom: 0.22in; right: 0.7in; font-size: 10pt; color: #777; }
+  b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<section>
+  <div class="kicker">1 · Problem and data</div>
+  <h1>How small can the representation be?</h1>
+  <ul class="two">
+    <li>Compress an 8×8 digit (64 pixels) into <b>d numbers</b>, then rebuild it. Compare <b>d = 2, 8, 16</b>.</li>
+    <li>1,797 digits, <b>no labels</b>. Fixed splits: train 1,257 · validation 270 · test 270.</li>
+    <li>Pixels 0–16, divided by 16, so each image is a 64-value vector in [0, 1].</li>
+    <li>Train updates the weights · validation picks the checkpoint · test is used <b>once</b>.</li>
+  </ul>
+  <div class="wide"><img src="../results/train_examples.png" alt="Eight training digits"></div>
+  <div class="foot">Tesfamichael Abebe · i-Cog Labs · Learning Without Labels</div>
+</section>
+
+<section>
+  <div class="kicker">2 · Model</div>
+  <h1>One architecture, only the bottleneck changes</h1>
+  <div class="flow">
+    <div class="box">x<small>64 pixels</small></div>→
+    <div class="box">Linear + ReLU<small>64 → 32</small></div>→
+    <div class="box"><b>z</b><small>d values, linear</small></div>→
+    <div class="box">Linear + ReLU<small>d → 32</small></div>→
+    <div class="box">Linear + sigmoid<small>32 → 64</small></div>→
+    <div class="box">x̂<small>64 pixels</small></div>
+  </div>
+  <div class="body">
+    <div class="col">
+      <ul>
+        <li><b>Loss:</b> MSE(x̂, x). The input is its own target, so no labels are needed.</li>
+        <li><b>Adam</b>, learning rate 0.001, 30 epochs, batch 64, seed 42.</li>
+        <li>Linear latent keeps every code value usable. The sigmoid matches the [0, 1] pixels.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0 0 4.6in">
+      <table>
+        <tr><th>d</th><th>Parameters</th></tr>
+        <tr><td>2</td><td>4,354</td></tr>
+        <tr><td>8</td><td>4,744</td></tr>
+        <tr><td>16</td><td>5,264</td></tr>
+      </table>
+      <p class="muted" style="font-size:13pt">Each extra code value adds 65 parameters.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">3 · Comparison protocol</div>
+  <h1>Same conditions, validation picks, test only after the freeze</h1>
+  <ul class="two" style="font-size:15pt">
+    <li>Reseed 42 before each model, so each is trained from scratch.</li>
+    <li>The shuffle has its own seeded generator, so every model sees <b>the same batch order</b>.</li>
+    <li>Checkpoint: lowest validation MSE, earliest epoch on ties.</li>
+    <li>Frozen in commit <b>6a73f73</b>, before the test results (<b>6da36c0</b>). Two reruns came out byte-identical.</li>
+  </ul>
+  <div class="wide"><img src="../results/loss_curves.png" alt="Loss curves for d = 2, 8, 16"></div>
+</section>
+
+<section>
+  <div class="kicker">4 · Results</div>
+  <h1>2 → 8 helps a lot; 8 → 16 does not</h1>
+  <div class="body">
+    <div class="col">
+      <table>
+        <tr><th>d</th><th>Test MSE</th><th>Validation MSE</th></tr>
+        <tr><td>2</td><td>0.0531</td><td>0.0565</td></tr>
+        <tr><td>8</td><td>0.0325</td><td>0.0355</td></tr>
+        <tr><td>16</td><td>0.0337</td><td>0.0366</td></tr>
+        <tr><td class="muted">average image</td><td class="muted">0.0729</td><td class="muted">0.0741</td></tr>
+      </table>
+      <ul style="margin-top:0.25in; font-size:16pt">
+        <li>2 → 8: <b>-38.8%</b>, better on 251 / 270 images.</li>
+        <li>8 → 16: <b>+3.6%</b>, better on only 111 / 270.</li>
+        <li>d = 2 loses contrast, holes and gaps; every model fills the hole in ID 1572.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:0 0 4.1in; display:flex; justify-content:center;">
+      <img src="../results/reconstructions.png" alt="Reconstructions of the same test IDs for every model">
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">5 · Limitations</div>
+  <h1>What this evidence does and does not support</h1>
+  <div class="body">
+    <div class="col">
+      <ul>
+        <li><b>Not converged:</b> all three picked epoch 30. A bigger code may need more training.</li>
+        <li><b>One seed:</b> the 8 vs 16 gap (+3.6%) could be within run-to-run noise.</li>
+        <li><b>MSE favours blur:</b> a filled-in one-pixel hole costs almost nothing.</li>
+        <li><b>Capacity is not just d:</b> parameters grow from 4,354 to 5,264.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <p class="big" style="margin:0 0 0.12in"><b>Evidence I would need next</b></p>
+      <ul>
+        <li>Several seeds, to see whether 8 vs 16 is real.</li>
+        <li>Longer training, to compare the models at convergence.</li>
+        <li><b>Low MSE ≠ useful codes:</b> freeze the encoder and test a simple classifier on held-out labels against pixel and PCA baselines.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot">The code was written with AI assistance; I reviewed each step.</div>
+</section>
+
+</body>
+</html>

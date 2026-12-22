@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How small can the representation be? Autoencoder bottleneck report</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm 11mm; }
+  body { font: 9.3pt/1.38 "Open Sans", "DejaVu Sans", Arial, sans-serif; color: #191919; margin: 0; }
+  h1 { font-size: 15pt; margin: 0 0 1mm; color: #086c65; }
+  .meta { color: #555; font-size: 8.8pt; margin-bottom: 3mm; }
+  h2 { font-size: 10.5pt; margin: 2.6mm 0 1mm; color: #086c65; }
+  p, ul { margin: 0 0 1.6mm; }
+  ul { padding-left: 4.5mm; }
+  li { margin-bottom: 0.7mm; }
+  table { border-collapse: collapse; margin: 1mm 0 2mm; font-size: 9pt; }
+  th, td { padding: 0.9mm 3mm; text-align: right; border-bottom: 1px solid #ddd; }
+  th:first-child, td:first-child { text-align: left; }
+  th { border-bottom: 1.5px solid #191919; font-weight: 600; }
+  figure { margin: 1.5mm 0 2.5mm; }
+  figcaption { font-size: 8.4pt; color: #555; margin-top: 0.8mm; }
+  .curves img { width: 88%; }
+  .row { display: flex; gap: 5mm; align-items: flex-start; }
+  .row .recon { flex: 0 0 62mm; margin: 0; }
+  .row .recon img { width: 100%; }
+  .row .text { flex: 1; }
+  .note { font-size: 8.6pt; color: #444; border-top: 1px solid #ddd; padding-top: 1.5mm; margin-top: 3mm; }
+  b { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>How small can the representation be?</h1>
+<div class="meta">A fully connected autoencoder for 8×8 handwritten digits with bottlenecks d = 2, 8 and 16 · Tesfamichael Abebe, i-Cog Labs · December 2026</div>
+
+<h2>1. Data and preprocessing</h2>
+<p>The supplied file has 1,797 unlabeled 8×8 digits, split in advance into train 1,257 / validation 270 / test 270.
+The script checks the counts, the column order and the integer pixel range (0–16) every time it runs. Pixels are
+converted to floats and divided by 16, so each image is a 64-value vector in [0, 1], the same preprocessing for every run.
+<b>Train</b> updates the weights, <b>validation</b> selects each checkpoint, and <b>test</b> is used once, after the freeze. IDs and splits are never fed to the model.</p>
+
+<h2>2. Model and settings</h2>
+<p><b>Architecture</b> (identical for all models; only d changes): 64 → 32 (ReLU) → <i>d</i> (linear) → 32 (ReLU) → 64 (sigmoid).
+The hidden width of 32 follows the training demo and is wider than every d, so the latent layer is always the narrowest point.
+ReLU is simple and trains easily. The latent layer has no activation, so all d values stay usable (a ReLU there could
+switch off half of a 2-number code). The sigmoid output matches the [0, 1] targets.
+<b>Training:</b> $epochs epochs, batch size $batch, Adam with learning rate $lr (its standard default, fixed in advance and never tuned),
+and MSE loss averaged over images and pixels, which is the same quantity we report on test.
+<b>Protocol:</b> before building each model the seed is reset to $seed, so each model starts from scratch with repeatable weights. Shuffling uses its own
+generator seeded with $seed, so all three models see the same batch order. After every epoch the full-split train and validation MSE are recorded.
+The selected checkpoint is the lowest validation MSE, with ties going to the earliest epoch.
+The setup and the checkpoint fingerprints were frozen and pushed in commit <b>$freeze_commit</b>. The test results first appear in the later commit <b>$test_commit</b>.</p>
+
+<table>
+  <tr><th>Latent size d</th><th>Parameters</th><th>Selected epoch</th><th>Validation MSE</th><th>Test MSE</th></tr>
+  <tr><td>2</td><td>$params_2</td><td>$epoch_2</td><td>$val_2</td><td>$test_2</td></tr>
+  <tr><td>8</td><td>$params_8</td><td>$epoch_8</td><td>$val_8</td><td>$test_8</td></tr>
+  <tr><td>16</td><td>$params_16</td><td>$epoch_16</td><td>$val_16</td><td>$test_16</td></tr>
+  <tr><td>Reference: predict the average training image</td><td>0</td><td>–</td><td>$base_val</td><td>$base_test</td></tr>
+</table>
+
+<figure class="curves">
+  <img src="../results/loss_curves.png" alt="Train and validation MSE per epoch for d = 2, 8 and 16">
+  <figcaption>Figure 1. Full-split train (blue) and validation (orange) MSE after each epoch. The dot marks the selected checkpoint, and the dashed line is the average-image reference.</figcaption>
+</figure>
+
+<h2>3. Results</h2>
+<p>Going from d = 2 to d = 8 changed test MSE by <b>$chg_2_8</b>, and d = 8 reconstructed $wins_8_over_2 of $n_test test images better than d = 2.
+Going from 8 to 16 changed it by <b>$chg_8_16</b>, even though d = 16 has $extra_params_8_16 more parameters. d = 16 was better on only $wins_16_over_8 of $n_test images.
+Even d = 2 beats the average-image reference ($chg_2_base), so its two numbers do carry information about each image.
+Train and validation curves stay close for every model, with no sign of overfitting. But all three selected the last epoch, and validation loss was still falling, so none had converged within the required $epochs epochs.</p>
+
+<div class="row">
+<figure class="recon">
+  <img src="../results/reconstructions.png" alt="Original and reconstructed test digits for d = 2, 8 and 16">
+  <figcaption>Figure 2. The same test IDs for every model, all on a fixed 0–1 grayscale. Per-image MSE is shown under each reconstruction.</figcaption>
+</figure>
+<div class="text">
+<h2>4. Two failure analyses</h2>
+<p><b>ID $worst_a</b> (worst for d = 2; MSE $worst_a_2 / $worst_a_8 / $worst_a_16 for d = 2 / 8 / 16).
+The original has a small closed loop at the top right with a dark hole inside it, and a stem slanting down to the left.
+d = 2 replaces this with a dim, centred blob: no pixel comes close to white, and neither the loop nor the stem can be seen.
+d = 8 and d = 16 recover the stem and the top bar, but <i>every</i> model fills the hole inside the loop, and d = 16 also loses the loop's left side.
+The one-pixel hole costs little squared error when it is averaged away, so the MSE objective is willing to give it up.</p>
+<p><b>ID $worst_b</b> (MSE $worst_b_2 / $worst_b_8 / $worst_b_16). This image has a top arc, a dark gap beneath it, a long horizontal crossbar and a short tail.
+d = 2 again produces a blurred average shape. d = 8 and d = 16 recover the arc and most of the crossbar, but they fill the dark gap with grey,
+and the middle of the crossbar fades. Here d = 16 is clearly better than d = 8, the opposite of the overall ranking.
+<b>Visible lesson:</b> small codes lose contrast first, then thin strokes and the empty spaces between strokes. The reconstructions drift toward a "typical" digit.
+Our guess at the cause, which we did not test: an image that is unusual for its shape needs more code capacity, and MSE rewards an averaged, blurry prediction when the model is unsure.</p>
+</div>
+</div>
+
+<h2>5. Answers to the assignment questions</h2>
+<ul>
+<li><b>Why can we train without labels?</b> The target is the input itself. The loss compares each reconstructed pixel with the same image's own normalized pixel, so every image supplies its own answer key. No label (and no ID or split) ever enters the model.</li>
+<li><b>What details are lost with a smaller code?</b> At d = 2: contrast (dim reconstructions), stroke sharpness, holes and gaps between strokes, and often the digit's identity. For example, ID $small_a (MSE $small_a_2 at d = 2 vs $small_a_8 at d = 8) turns into a generic blob. At d = 8 and d = 16 the overall shape is kept, but the small holes and dark gaps are still filled (Section 4).</li>
+<li><b>Did a larger latent dimension improve held-out reconstruction?</b> Yes from 2 to 8 ($chg_2_8 test MSE, better on $wins_8_over_2 of $n_test images). <b>Not from 8 to 16 in our runs</b> ($chg_8_16, better on only $wins_16_over_8 of $n_test). From one seed and unconverged training we cannot claim that d = 16 is worse in general. We can only say it gave no improvement under this fixed protocol.</li>
+<li><b>What would show the latents help a downstream task?</b> A separate evaluation that low MSE cannot replace. Freeze the encoder, obtain digit labels <i>only for evaluation</i>, and train a simple classifier on the train-split codes. Choose its settings on validation and report accuracy on test against baselines: raw pixels, PCA with the same d, and an untrained encoder. For retrieval, define relevance (for example, the same digit) and measure precision@k of latent-space nearest neighbours. Repeat across several seeds.</li>
+</ul>
+
+<h2>6. Limitations</h2>
+<ul>
+<li><b>Not converged:</b> every model picked epoch $epochs, so the comparison holds only for this 30-epoch budget. A larger code may simply need more training.</li>
+<li><b>One seed:</b> the 8 vs 16 gap ($chg_8_16) may be within run-to-run noise, which we did not measure. The learning rate was also not tuned.</li>
+<li><b>MSE is not perceptual:</b> every pixel counts equally, so blurry averages score well and a filled-in hole costs little.</li>
+<li><b>Capacity is not just d:</b> parameter counts grow with d ($params_2 → $params_16), so "bigger code" also means a slightly bigger model.</li>
+<li><b>Small test split:</b> $n_test images. The test split also happens to be slightly easier than validation (average-image reference $base_test vs $base_val).</li>
+</ul>
+
+<div class="note">
+<b>Reproducibility:</b> <code>uv sync</code> then <code>uv run python autoencoder.py</code>. Seed $seed. Python $python_v, torch $torch_v, numpy $numpy_v, matplotlib $matplotlib_v; one CPU thread.
+Two training runs gave byte-identical histories and checkpoints. Every number in this report is inserted by <code>build_docs.py</code> from the saved results files.
+<b>Sources:</b> scikit-learn Digits (<code>load_digits</code>) documentation; PyTorch "Optimizing model parameters" tutorial; B. Gulilat, <i>Learning Without Labels</i> training slides.
+<b>Disclosure:</b> The code was written with AI assistance; I reviewed each step.
+</div>
+</body>
+</html>
