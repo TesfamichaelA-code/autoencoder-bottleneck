@@ -129,3 +129,18 @@ matters most for rebuilding the image. We compared d = 2, 8 and 16 under identic
 2. Open `results/loss_curves.png` and `results/reconstructions.png`.
 3. Show `results/frozen_setup.json` (the fingerprints) and `git log --oneline` (freeze before test).
 4. If anything fails live, every saved output is already in `results/` and `docs/`.
+
+---
+
+## 7. Extension 1: PCA baseline (pre-registered); numbers in `extension/RESULTS.md`
+
+- **What PCA is:** find the k directions in 64-pixel space along which the training images vary most (via an SVD of the
+  mean-subtracted train data). Encode an image as k numbers, its position along those directions, and decode by walking
+  back. It is the **best possible linear autoencoder**: no linear encoder–decoder with a k-number code has lower squared error on the training data.
+- **Protocol:** the predictions were confirmed by you and pushed (commit 0e8ae97) before any PCA code existed. PCA is fitted on train only, has no randomness and no settings, and writes only to `extension/`.
+- **Result: all 4 predictions held.** PCA vs AE test MSE: k = 2 −1.1% (a tie, PCA better on 137/270 images), k = 8 −26.8%, k = 16 −66.9% (PCA better on 269/270), with far fewer parameters (64k + 64).
+- **What to say:** "Under the required 30-epoch budget our nonlinear autoencoder does not beat the best linear compression. PCA keeps improving from 8 to 16, so the data does reward a bigger code. Our autoencoder's flat 8 → 16 result is consistent with it not having converged. It does not show nonlinear autoencoders are worse in general."
+- **Visible detail:** PCA with 16 components keeps the dark gap in ID 732 and part of the hole in ID 1572, which every autoencoder filled in.
+
+**Q:** Why can't a linear autoencoder beat PCA, yet a nonlinear one can in principle?
+**A:** PCA is the optimum *among linear maps* for squared error. A nonlinear network can represent curved relationships that no linear map can, so it has the *capacity* to do better. Capacity is useless if training hasn't found good weights, and 30 epochs wasn't enough here.

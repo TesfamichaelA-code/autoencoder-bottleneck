@@ -1,0 +1,40 @@
+{
+  "by_k": {
+    "2": {
+      "pca_test_mse": 0.0525024470508072,
+      "pca_test_mse_clipped": 0.052377801943669026,
+      "ae_test_mse": 0.05310726538300514,
+      "pca_vs_ae_relative": -0.011388617505270583,
+      "pca_wins_images": 137,
+      "pca_params": 192,
+      "ae_params": 4354,
+      "train_variance_explained": 0.2907445620531528
+    },
+    "8": {
+      "pca_test_mse": 0.02380247706181418,
+      "pca_test_mse_clipped": 0.022814967241523824,
+      "ae_test_mse": 0.0325140655040741,
+      "pca_vs_ae_relative": -0.26793291786806334,
+      "pca_wins_images": 228,
+      "pca_params": 576,
+      "ae_params": 4744,
+      "train_variance_explained": 0.6755360403314781
+    },
+    "16": {
+      "pca_test_mse": 0.01116127904754755,
+      "pca_test_mse_clipped": 0.010131896729261387,
+      "ae_test_mse": 0.033669695258140564,
+      "pca_vs_ae_relative": -0.6685066805037682,
+      "pca_wins_images": 269,
+      "pca_params": 1088,
+      "ae_params": 5264,
+      "train_variance_explained": 0.8501081746637673
+    }
+  },
+  "verdicts": {
+    "P1 k=2 within 10%": true,
+    "P2 k=8 PCA lower": true,
+    "P3 k=16 PCA lower, larger relative margin than k=8": true,
+    "P4 PCA k=16 beats k=8": true
+  }
+}

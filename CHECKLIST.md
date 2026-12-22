@@ -64,5 +64,5 @@ Tick an item only when it is done *and* we have checked it.
 ## H. Going beyond — only after A–F are done and frozen [Me]
 - [x] H1. Choose the extension(s). → PCA baseline at k = 2, 8, 16 (pre-registered), then an interactive web page.
 - [x] H2. Write down predictions **before** running.
-- [ ] H3. Keep the extension separate from the graded results (own folder and own results files).
-- [ ] H4. Report honestly whether each prediction held.
+- [x] H3. Keep the extension separate from the graded results (own folder and own results files).
+- [x] H4. Report honestly whether each prediction held.
